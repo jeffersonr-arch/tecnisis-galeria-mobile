@@ -1,0 +1,259 @@
+{
+  "info": {
+    "name": "TECNISIS Galería – APIs",
+    "description": "Servicios que consume la app TECNISIS Galería (Caso 15, DSM FISI-UNMSM). Ningún valor secreto está guardado aquí: completa las variables de la colección antes de usarla.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "firebaseApiKey",
+      "value": "",
+      "description": "Campo api_key.current_key de app/google-services.json"
+    },
+    {
+      "key": "correo",
+      "value": "",
+      "description": "Correo de una cuenta de prueba según el rol del servicio"
+    },
+    {
+      "key": "contrasena",
+      "value": "",
+      "description": "Contraseña de esa cuenta (no la guardes en el repositorio)"
+    },
+    {
+      "key": "idToken",
+      "value": "",
+      "description": "Se llena con el resultado de 0. Iniciar sesión (válido 1 hora)"
+    },
+    {
+      "key": "reniecToken",
+      "value": "",
+      "description": "Token de Decolecta (DNI_API_TOKEN de local.properties)"
+    },
+    {
+      "key": "solicitudId",
+      "value": "",
+      "description": "ID de un documento de la colección solicitudes"
+    },
+    {
+      "key": "obraId",
+      "value": "",
+      "description": "ID de un documento de la colección obras"
+    },
+    {
+      "key": "uidPostulante",
+      "value": "",
+      "description": "UID de un postulante con postulación observada o verificada"
+    },
+    {
+      "key": "uidExperto",
+      "value": "",
+      "description": "UID de una cuenta especialista_arte disponible"
+    }
+  ],
+  "item": [
+    {
+      "name": "0. Autenticación",
+      "item": [
+        {
+          "name": "Iniciar sesión (Firebase Auth)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key={{firebaseApiKey}}",
+            "description": "Devuelve idToken. Cópialo en la variable idToken (o el script de pruebas lo guarda solo en Postman).",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{correo}}\",\n  \"password\": \"{{contrasena}}\",\n  \"returnSecureToken\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const r = pm.response.json();",
+                  "if (r.idToken) pm.collectionVariables.set('idToken', r.idToken);"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "1. API externa (Retrofit)",
+      "item": [
+        {
+          "name": "Consultar DNI en RENIEC (Decolecta) – HU03",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{reniecToken}}"
+              }
+            ],
+            "url": "https://api.decolecta.com/v1/reniec/dni?numero=12345678",
+            "description": "Header Authorization: Bearer {{reniecToken}}. Respuesta usada: first_name, first_last_name, second_last_name."
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Cloud Functions (southamerica-east1)",
+      "item": [
+        {
+          "name": "analizarSolicitud (HTTP, Gemini + embeddings) – HU07",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{idToken}}"
+              }
+            ],
+            "url": "https://southamerica-east1-tecnisis-galeria.cloudfunctions.net/analizarSolicitud",
+            "description": "Rol anfitrion. 200 listo · 202 en curso · 401 sin sesión · 403 sin rol · 409 estado inválido · 502 error de Gemini.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"solicitudId\": \"{{solicitudId}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "resolverPostulacion (callable) – HU04",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{idToken}}"
+              }
+            ],
+            "url": "https://southamerica-east1-tecnisis-galeria.cloudfunctions.net/resolverPostulacion",
+            "description": "Rol anfitrion. decision: aprobar | rechazar | pedir_informacion.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"data\": {\n    \"uid\": \"{{uidPostulante}}\",\n    \"decision\": \"aprobar\",\n    \"mensaje\": \"Datos verificados\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "decidirSolicitud (callable) – HU07",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{idToken}}"
+              }
+            ],
+            "url": "https://southamerica-east1-tecnisis-galeria.cloudfunctions.net/decidirSolicitud",
+            "description": "Rol anfitrion. Requiere los 2 PDF en Storage (documentos/{solicitudId}/). decision: aprobar | rechazar (motivo 1–500).",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"data\": {\n    \"solicitudId\": \"{{solicitudId}}\",\n    \"decision\": \"aprobar\",\n    \"motivo\": \"\",\n    \"asignaciones\": {\n      \"{{obraId}}\": \"{{uidExperto}}\"\n    }\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "registrarVeredicto (callable) – HU08/HU09",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{idToken}}"
+              }
+            ],
+            "url": "https://southamerica-east1-tecnisis-galeria.cloudfunctions.net/registrarVeredicto",
+            "description": "Rol especialista_arte asignado a la obra. veredicto: aceptar | rechazar (comentario 1–500 y PDF de rechazo en Storage).",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"data\": {\n    \"obraId\": \"{{obraId}}\",\n    \"veredicto\": \"aceptar\",\n    \"comentario\": \"\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "registrarTasacion (callable) – HU10",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{idToken}}"
+              }
+            ],
+            "url": "https://southamerica-east1-tecnisis-galeria.cloudfunctions.net/registrarTasacion",
+            "description": "Rol especialista_ventas. Obra aceptada y 2 PDF en documentos_venta/{obraId}/. pvpCentimos > 0, porcentaje entero 0–100.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"data\": {\n    \"obraId\": \"{{obraId}}\",\n    \"pvpCentimos\": 125050,\n    \"porcentaje\": 30\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
