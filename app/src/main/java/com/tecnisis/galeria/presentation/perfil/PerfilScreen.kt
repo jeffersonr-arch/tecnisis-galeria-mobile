@@ -21,6 +21,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.outlined.PersonRemove
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.Logout
 import androidx.compose.material.icons.outlined.CloudOff
@@ -45,6 +46,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.tooling.preview.Preview
@@ -63,6 +65,9 @@ import java.util.Date
 import java.util.Locale
 
 private val formatoFecha = SimpleDateFormat("d 'de' MMMM 'de' yyyy", Locale.forLanguageTag("es-PE"))
+
+/** Página pública para pedir la eliminación de la cuenta (la exige Google Play). */
+private const val URL_ELIMINAR_CUENTA = "https://jeffersonr-arch.github.io/tecnisis-galeria-mobile/eliminar-cuenta.html"
 
 @Composable
 fun PerfilRoute(
@@ -83,12 +88,15 @@ fun PerfilRoute(
         viewModel.onMensajeMostrado()
     }
 
+    val abrirEnlace = LocalUriHandler.current
     PerfilScreen(
         uiState = uiState,
         snackbarHostState = snackbar,
         onModoTemaChange = viewModel::onModoTemaChange,
         onActualizar = viewModel::onActualizar,
-        onCerrarSesion = viewModel::onCerrarSesion
+        onCerrarSesion = viewModel::onCerrarSesion,
+        // Si el celular no tiene navegador, no se cae: simplemente no abre nada
+        onEliminarCuenta = { runCatching { abrirEnlace.openUri(URL_ELIMINAR_CUENTA) } }
     )
 }
 
@@ -99,7 +107,8 @@ fun PerfilScreen(
     snackbarHostState: SnackbarHostState,
     onModoTemaChange: (ModoTema) -> Unit,
     onActualizar: () -> Unit,
-    onCerrarSesion: () -> Unit
+    onCerrarSesion: () -> Unit,
+    onEliminarCuenta: () -> Unit = {}
 ) {
     Box(
         Modifier
@@ -114,10 +123,10 @@ fun PerfilScreen(
                 onRefresh = onActualizar,
                 modifier = Modifier.fillMaxSize()
             ) {
-                ContenidoPerfil(uiState, onModoTemaChange, onCerrarSesion)
+                ContenidoPerfil(uiState, onModoTemaChange, onCerrarSesion, onEliminarCuenta)
             }
         } else {
-            ContenidoPerfil(uiState, onModoTemaChange, onCerrarSesion)
+            ContenidoPerfil(uiState, onModoTemaChange, onCerrarSesion, onEliminarCuenta)
         }
         SnackbarHost(snackbarHostState, Modifier.align(Alignment.BottomCenter))
     }
@@ -127,7 +136,8 @@ fun PerfilScreen(
 private fun ContenidoPerfil(
     uiState: PerfilUiState,
     onModoTemaChange: (ModoTema) -> Unit,
-    onCerrarSesion: () -> Unit
+    onCerrarSesion: () -> Unit,
+    onEliminarCuenta: () -> Unit
 ) {
     val c = MaterialTheme.colorScheme
     val oscuro = when (uiState.modoTema) {
@@ -220,6 +230,15 @@ private fun ContenidoPerfil(
                 detalle = null,
                 colorTitulo = c.error,
                 modifier = Modifier.clickable(onClick = onCerrarSesion)
+            )
+            HorizontalDivider(color = c.outlineVariant)
+            FilaAjuste(
+                icono = Icons.Outlined.PersonRemove,
+                fondo = c.surfaceVariant,
+                color = c.onSurfaceVariant,
+                titulo = "Eliminar mi cuenta",
+                detalle = "Abre la página para pedir que se borren tus datos",
+                modifier = Modifier.clickable(onClick = onEliminarCuenta)
             )
         }
         Spacer(Modifier.height(24.dp))
