@@ -7,7 +7,7 @@ import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.Retrofit
 import retrofit2.converter.kotlinx.serialization.asConverterFactory
 import java.util.concurrent.TimeUnit
-
+import com.tecnisis.galeria.BuildConfig
 object RetrofitAnalisis {
 
     // Misma región que resolverPostulacion. Si da 404, usa la "Function URL" que imprime el deploy (termina en /).
@@ -21,7 +21,7 @@ object RetrofitAnalisis {
             .connectTimeout(15, TimeUnit.SECONDS)
             .writeTimeout(30, TimeUnit.SECONDS)
             .readTimeout(90, TimeUnit.SECONDS)
-            .addInterceptor(HttpLoggingInterceptor().apply { level = HttpLoggingInterceptor.Level.BASIC })
+            .addInterceptor(HttpLoggingInterceptor().apply { level = nivelRegistro() })
             .build()
 
         return Retrofit.Builder()
@@ -31,4 +31,8 @@ object RetrofitAnalisis {
             .build()
             .create(AnalisisApi::class.java)
     }
+
+    // HU13: el release no escribe en Logcat las URL (llevan el DNI)
+    private fun nivelRegistro() =
+        if (BuildConfig.DEBUG) HttpLoggingInterceptor.Level.BASIC else HttpLoggingInterceptor.Level.NONE
 }

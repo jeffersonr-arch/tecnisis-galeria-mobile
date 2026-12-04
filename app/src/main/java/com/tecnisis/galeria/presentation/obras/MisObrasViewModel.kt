@@ -7,9 +7,10 @@ import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import com.tecnisis.galeria.GaleriaApplication
-import com.tecnisis.galeria.domain.model.ObraError
 import com.tecnisis.galeria.domain.model.CopiaDocumento
 import com.tecnisis.galeria.domain.model.DecisionError
+import com.tecnisis.galeria.domain.model.ObraError
+import com.tecnisis.galeria.domain.usecase.DescargarDocumentoObraUseCase
 import com.tecnisis.galeria.domain.usecase.DescargarDocumentoUseCase
 import com.tecnisis.galeria.domain.usecase.DescargarDocumentoVentaUseCase
 import com.tecnisis.galeria.domain.usecase.EnviarSolicitudUseCase
@@ -22,7 +23,6 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import com.tecnisis.galeria.domain.usecase.DescargarDocumentoObraUseCase
 
 /** Lo que maneja el propio ViewModel (lo demás llega de Room y de la red). */
 private data class EstadoLocal(

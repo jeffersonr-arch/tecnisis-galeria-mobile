@@ -14,11 +14,12 @@ import com.tecnisis.galeria.domain.model.Postulacion
 import com.tecnisis.galeria.domain.model.PostulacionError
 import com.tecnisis.galeria.domain.repository.PostulacionRepository
 import kotlinx.coroutines.CancellationException
-import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.callbackFlow
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.tasks.await
 import java.io.IOException
+import kotlinx.coroutines.flow.emitAll
+import kotlinx.coroutines.flow.flow
 
 class PostulacionRepositoryImpl(
     private val auth: FirebaseAuth,
@@ -44,21 +45,13 @@ class PostulacionRepositoryImpl(
         uid
     }
 
-    override fun observarMiPostulacion(): Flow<Postulacion?> = callbackFlow {
+    override fun observarMiPostulacion(): Flow<Postulacion?> = flow {
         val uid = auth.currentUser?.uid
         if (uid == null) {
-            trySend(null)
-            close()
-            return@callbackFlow
+            emit(null)
+            return@flow
         }
-        val registro = postulaciones.document(uid).addSnapshotListener { doc, error ->
-            if (error != null) {
-                close(mapear(error))
-                return@addSnapshotListener
-            }
-            trySend(if (doc != null && doc.exists()) doc.aPostulacion() else null)
-        }
-        awaitClose { registro.remove() }
+        emitAll(postulaciones.document(uid).escuchar { mapear(it) }.map { doc -> doc?.aPostulacion() })
     }
 
     override suspend fun obtener(uid: String): Result<Postulacion> = ejecutar {
@@ -80,21 +73,11 @@ class PostulacionRepositoryImpl(
         Unit
     }
 
-    override fun observarPorEstado(estado: EstadoPostulacion): Flow<List<Postulacion>> = callbackFlow {
-        val registro = postulaciones
-            .whereEqualTo("estado", estado.valorFirestore)
-            .addSnapshotListener { snapshot, error ->
-                if (error != null) {
-                    close(mapear(error))
-                    return@addSnapshotListener
-                }
-                val lista = snapshot?.documents.orEmpty()
-                    .map { it.aPostulacion() }
-                    .sortedBy { it.fechaRegistro ?: 0L }
-                trySend(lista)
+    override fun observarPorEstado(estado: EstadoPostulacion): Flow<List<Postulacion>> =
+        postulaciones.whereEqualTo("estado", estado.valorFirestore).escuchar { mapear(it) }
+            .map { documentos ->
+                documentos.map { it.aPostulacion() }.sortedBy { it.fechaRegistro ?: 0L }
             }
-        awaitClose { registro.remove() }
-    }
 
     // HU04: la Cloud Function hace todo en una transacción (postulación, socio, contador y rol)
     override suspend fun resolver(

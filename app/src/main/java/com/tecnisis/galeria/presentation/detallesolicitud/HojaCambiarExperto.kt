@@ -35,9 +35,9 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.tecnisis.galeria.domain.model.CARGA_MAXIMA
 import com.tecnisis.galeria.domain.model.EstadoEspecialista
-import com.tecnisis.galeria.domain.model.PerfilEspecialista
 import com.tecnisis.galeria.domain.model.ObraEnRevision
 import com.tecnisis.galeria.domain.model.OpcionExperto
+import com.tecnisis.galeria.domain.model.PerfilEspecialista
 import com.tecnisis.galeria.domain.model.Tecnica
 import com.tecnisis.galeria.presentation.componentes.ChipColor
 import com.tecnisis.galeria.presentation.componentes.TituloSeccion

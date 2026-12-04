@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Política de privacidad · TECNISIS Galería</title><style>
+:root{--lienzo:#FBF6EC;--texto:#121320;--cobalto:#3A4DB5;--borde:#E3DCCD}
+@media (prefers-color-scheme:dark){:root{--lienzo:#121320;--texto:#F1ECE2;--cobalto:#8C9BEA;--borde:#2C2E40}}
+body{margin:0;background:var(--lienzo);color:var(--texto);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:760px;margin:0 auto;padding:32px 20px 64px}
+h1{font-size:1.7rem;line-height:1.25;margin:0 0 4px}h2{font-size:1.2rem;margin:32px 0 8px;color:var(--cobalto)}
+a{color:var(--cobalto)}table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{border:1px solid var(--borde);padding:8px;text-align:left;vertical-align:top}
+.nota{border-left:4px solid var(--cobalto);padding:8px 14px;margin:16px 0}
+small{opacity:.75}
+</style></head><body><main>
+<h1>Política de privacidad de TECNISIS Galería</h1>
+<small>Última actualización: 1 de diciembre de 2026</small>
+
+<p>TECNISIS Galería es una app Android de gestión de exposiciones de arte con acceso por roles. La desarrollan Jefferson Rojas y Andre Valenzuela como proyecto del curso Desarrollo de Software Móvil de la Facultad de Ingeniería de Sistemas e Informática de la Universidad Nacional Mayor de San Marcos (Lima, Perú). El responsable de esta política es Jefferson Rojas, desarrollador de la app en Google Play.</p>
+<p>Contacto: <a href="mailto:jefryrojasba152131@gmail.com">jefryrojasba152131@gmail.com</a></p>
+
+<h2>1. Qué datos recoge la app</h2>
+<table>
+<tr><th>Dato</th><th>Para qué se usa</th></tr>
+<tr><td>Correo electrónico y contraseña</td><td>Crear la cuenta e iniciar sesión. La contraseña la gestiona Firebase Authentication; la app no la guarda ni la puede leer.</td></tr>
+<tr><td>Nombres, apellidos, DNI, sexo, dirección y teléfono</td><td>La postulación para ser socio de la galería. El DNI se consulta para verificar la identidad del postulante.</td></tr>
+<tr><td>Número de socio y estado de la membresía</td><td>Identificar al socio dentro de la galería.</td></tr>
+<tr><td>Fotos de las obras, título, técnica, medidas y nota</td><td>Registrar las obras que el socio presenta para exhibición. La nota puede dictarse por voz: el reconocimiento de voz de Android la convierte en texto y la app guarda solo el texto, nunca el audio.</td></tr>
+<tr><td>Identificador de la cuenta (UID) y token de notificaciones</td><td>Mostrar a cada persona lo que le corresponde según su rol y enviarle avisos sobre sus solicitudes y obras.</td></tr>
+<tr><td>Evaluación de las obras</td><td>Comentarios, veredictos, tasación y documentos PDF que genera el personal de la galería sobre las obras presentadas.</td></tr>
+</table>
+<p>La app <strong>no</strong> recoge ubicación, contactos, historial de navegación ni identificadores de publicidad, no muestra anuncios y no usa herramientas de analítica.</p>
+
+<h2>2. Permisos del celular</h2>
+<ul>
+<li><strong>Micrófono:</strong> solo mientras se dicta la nota de una obra. El audio no se guarda.</li>
+<li><strong>Cámara:</strong> la app abre la app de cámara del celular para tomar la foto de la obra; también se puede elegir una foto de la galería.</li>
+<li><strong>Notificaciones:</strong> para los avisos sobre solicitudes y obras.</li>
+<li><strong>Huella digital:</strong> la verifica Android. La app solo recibe si la verificación fue correcta; nunca recibe ni guarda la huella.</li>
+</ul>
+
+<h2>3. Con quién se comparten</h2>
+<p>Los datos no se venden ni se usan con fines publicitarios. Para funcionar, la app usa estos proveedores, que procesan los datos por encargo de la app:</p>
+<ul>
+<li><strong>Google Firebase</strong> (Authentication, Cloud Firestore, Cloud Storage, Cloud Functions y Cloud Messaging): guarda la cuenta, los datos y las fotos, y envía las notificaciones.</li>
+<li><strong>Google Gemini API:</strong> recibe la foto y los datos de cada obra presentada para generar una descripción y recomendar un experto evaluador. No recibe los datos personales del socio.</li>
+<li><strong>Decolecta</strong> (consulta de DNI en RENIEC): recibe el número de DNI del postulante para verificar su identidad.</li>
+</ul>
+<p>Dentro de la galería, cada rol ve solo lo necesario: por ejemplo, el experto evaluador ve el nombre y el número de socio, pero no el DNI, la dirección ni el teléfono.</p>
+<p>El reconocimiento de etiquetas de las fotos (ML Kit) se hace dentro del celular y su resultado no se guarda.</p>
+
+<h2>4. Seguridad</h2>
+<p>Todos los datos viajan cifrados (HTTPS). El acceso a la base de datos está restringido por reglas de seguridad según el rol de cada cuenta.</p>
+
+<h2>5. Cuánto tiempo se guardan</h2>
+<p>Los datos de la cuenta se guardan mientras la cuenta exista. Las solicitudes, obras enviadas, evaluaciones y documentos PDF se conservan como registro del proceso de la galería aunque se elimine la cuenta (ver la sección 6). Los borradores de obras y la ficha del socio que guarda el celular se borran al desinstalar la app; la ficha se borra también al cerrar sesión.</p>
+
+<h2 id="eliminar-cuenta">6. Cómo eliminar tu cuenta y tus datos</h2>
+<div class="nota">
+<p>Para eliminar tu cuenta de <strong>TECNISIS Galería</strong> escribe a <a href="mailto:jefryrojasba152131@gmail.com?subject=Eliminar%20mi%20cuenta%20de%20TECNISIS%20Galer%C3%ADa">jefryrojasba152131@gmail.com</a> desde el correo con el que te registraste, con el asunto <strong>“Eliminar mi cuenta de TECNISIS Galería”</strong>. No necesitas tener la app instalada.</p>
+</div>
+<p>En un plazo máximo de 30 días eliminamos y te confirmamos por correo:</p>
+<ul>
+<li>Tu cuenta de acceso (correo y contraseña).</li>
+<li>Tu postulación: nombres, apellidos, DNI, sexo, dirección y teléfono.</li>
+<li>Tu ficha de socio y tu token de notificaciones.</li>
+</ul>
+<p>Se conservan, como registro del proceso de la galería, las solicitudes y obras ya enviadas, sus fotos, evaluaciones y documentos PDF, que muestran solo tu nombre y tu número de socio. Si también quieres que se eliminen, indícalo en el correo y te responderemos en el mismo plazo.</p>
+
+<h2>7. Menores de edad</h2>
+<p>La app está dirigida a personas de 18 años o más y no recoge a sabiendas datos de menores.</p>
+
+<h2>8. Cambios</h2>
+<p>Si esta política cambia, se actualizará esta página y su fecha.</p>
+</main></body></html>

@@ -13,6 +13,12 @@ val propiedadesLocales = Properties().apply {
     if (archivo.exists()) archivo.inputStream().use { load(it) }
 }
 
+// HU13: datos de la keystore de subida (archivo local, no versionado)
+val propiedadesFirma = Properties().apply {
+    val archivo = rootProject.file("keystore.properties")
+    if (archivo.exists()) archivo.inputStream().use { load(it) }
+}
+
 android {
     namespace = "com.tecnisis.galeria"
     compileSdk {
@@ -31,11 +37,24 @@ android {
         buildConfigField("Boolean", "DNI_API_MOCK", propiedadesLocales.getProperty("DNI_API_MOCK", "true"))
     }
 
+    signingConfigs {
+        create("release") {
+            if (propiedadesFirma.isNotEmpty()) {
+                storeFile = file(propiedadesFirma.getProperty("storeFile"))
+                storePassword = propiedadesFirma.getProperty("storePassword")
+                keyAlias = propiedadesFirma.getProperty("keyAlias")
+                keyPassword = propiedadesFirma.getProperty("keyPassword")
+            }
+        }
+    }
+
     buildTypes {
         release {
             optimization {
                 enable = false
             }
+            // Sin keystore.properties (por ejemplo en la PC de Andre) el release sale sin firmar
+            if (propiedadesFirma.isNotEmpty()) signingConfig = signingConfigs.getByName("release")
         }
     }
     compileOptions {

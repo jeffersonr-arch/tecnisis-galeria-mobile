@@ -1,7 +1,6 @@
 package com.tecnisis.galeria.domain.model
 
-import java.text.Collator
-import java.util.Locale
+
 
 /** HU12: máximo de barras del gráfico; con más, las 9 primeras + «Otras». */
 const val MAXIMO_BARRAS = 10
@@ -28,21 +27,12 @@ data class ObraProyectada(
 ) {
     /** "María Elena López Díaz · SOC-0002" (PDF); sin nombre → "Sin dato". */
     val socio: String
-        get() {
-            val nombre = nombreSocio?.trim().orEmpty()
-            if (nombre.isEmpty()) return SOCIO_SIN_DATO
-            val numero = numeroSocio?.trim().orEmpty()
-            return if (numero.isEmpty()) nombre else "$nombre · $numero"
-        }
+        get() = textoSocio(nombreSocio, numeroSocio) ?: SOCIO_SIN_DATO
 
     /** "SOC-0002 · María…" (gráfico, chip Por socio); sin nombre → "Sin dato". */
     val etiquetaSocio: String
-        get() {
-            val nombre = nombreSocio?.trim().orEmpty()
-            if (nombre.isEmpty()) return SOCIO_SIN_DATO
-            val numero = numeroSocio?.trim().orEmpty()
-            return etiquetaCorta(if (numero.isEmpty()) nombre else "$numero · $nombre")
-        }
+        get() = textoSocio(nombreSocio, numeroSocio, numeroPrimero = true)?.let { etiquetaCorta(it) }
+            ?: SOCIO_SIN_DATO
 }
 
 /** HU12: los chips del gráfico. */
@@ -91,7 +81,7 @@ data class ProyeccionEconomica(
     }
 }
 
-private val ordenEspanol: Collator = Collator.getInstance(Locale.forLanguageTag("es-PE"))
+
 
 /**
  * HU12: una sola regla para obra y socio. Hasta 18 caracteres va completo; si es más largo,

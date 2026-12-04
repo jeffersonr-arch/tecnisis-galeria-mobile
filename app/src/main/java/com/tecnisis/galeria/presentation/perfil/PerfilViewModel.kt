@@ -7,6 +7,7 @@ import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import com.tecnisis.galeria.GaleriaApplication
+import com.tecnisis.galeria.domain.model.ModoTema
 import com.tecnisis.galeria.domain.model.SocioError
 import com.tecnisis.galeria.domain.model.Usuario
 import com.tecnisis.galeria.domain.usecase.CerrarSesionUseCase
@@ -16,7 +17,6 @@ import com.tecnisis.galeria.domain.usecase.ObservarMiPerfilUseCase
 import com.tecnisis.galeria.domain.usecase.ObservarModoTemaUseCase
 import com.tecnisis.galeria.domain.usecase.ObtenerUsuarioActualUseCase
 import com.tecnisis.galeria.domain.usecase.SincronizarPerfilUseCase
-import com.tecnisis.galeria.domain.model.ModoTema
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
