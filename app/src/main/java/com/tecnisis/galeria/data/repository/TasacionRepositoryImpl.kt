@@ -26,9 +26,8 @@ import com.tecnisis.galeria.domain.model.documentoVentaDe
 import com.tecnisis.galeria.domain.model.rutaDocumentoVenta
 import com.tecnisis.galeria.domain.repository.TasacionRepository
 import kotlinx.coroutines.CancellationException
-import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.callbackFlow
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.tasks.await
 import java.io.File
 import java.io.IOException
@@ -50,28 +49,13 @@ class TasacionRepositoryImpl(
 
     private val metadatosPdf = StorageMetadata.Builder().setContentType("application/pdf").build()
 
-    override fun observarPorTasar(): Flow<List<ObraPorTasar>> = callbackFlow {
-        val registro = db.collection(OBRAS).whereEqualTo("estado", EstadoObra.ACEPTADA.valorFirestore)
-            .addSnapshotListener { snapshot, error ->
-                if (error != null) {
-                    close(mapear(error))
-                    return@addSnapshotListener
-                }
-                trySend(snapshot?.documents.orEmpty().map { it.aObraPorTasar() })
-            }
-        awaitClose { registro.remove() }
-    }
+    override fun observarPorTasar(): Flow<List<ObraPorTasar>> =
+        db.collection(OBRAS).whereEqualTo("estado", EstadoObra.ACEPTADA.valorFirestore).escuchar { mapear(it) }
+            .map { documentos -> documentos.map { it.aObraPorTasar() } }
 
-    override fun observarTasadas(): Flow<List<ObraTasada>> = callbackFlow {
-        val registro = db.collection(DOCUMENTOS_VENTA).addSnapshotListener { snapshot, error ->
-            if (error != null) {
-                close(mapear(error))
-                return@addSnapshotListener
-            }
-            trySend(snapshot?.documents.orEmpty().map { it.aObraTasada() })
-        }
-        awaitClose { registro.remove() }
-    }
+    override fun observarTasadas(): Flow<List<ObraTasada>> =
+        db.collection(DOCUMENTOS_VENTA).escuchar { mapear(it) }
+            .map { documentos -> documentos.map { it.aObraTasada() } }
 
     override suspend fun obtenerPorTasar(id: String): Result<ObraPorTasar> =
         try {

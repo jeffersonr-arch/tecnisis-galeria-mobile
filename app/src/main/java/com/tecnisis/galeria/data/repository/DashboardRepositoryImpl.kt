@@ -8,9 +8,8 @@ import com.tecnisis.galeria.domain.model.ExpertoDashboard
 import com.tecnisis.galeria.domain.model.ObraEvaluada
 import com.tecnisis.galeria.domain.model.Tecnica
 import com.tecnisis.galeria.domain.repository.DashboardRepository
-import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.callbackFlow
+import kotlinx.coroutines.flow.map
 
 /**
  * HU11: obras con veredicto y Expertos en tiempo real para el Gerente.
@@ -18,29 +17,13 @@ import kotlinx.coroutines.flow.callbackFlow
  */
 class DashboardRepositoryImpl(private val db: FirebaseFirestore) : DashboardRepository {
 
-    override fun observarObrasEvaluadas(): Flow<List<ObraEvaluada>> = callbackFlow {
-        val registro = db.collection(OBRAS).whereIn("estado", ESTADOS)
-            .addSnapshotListener { snapshot, error ->
-                if (error != null) {
-                    close(mapear(error))
-                    return@addSnapshotListener
-                }
-                trySend(snapshot?.documents.orEmpty().map { it.aObraEvaluada() })
-            }
-        awaitClose { registro.remove() }
-    }
+    override fun observarObrasEvaluadas(): Flow<List<ObraEvaluada>> =
+        db.collection(OBRAS).whereIn("estado", ESTADOS).escuchar { mapear(it) }
+            .map { documentos -> documentos.map { it.aObraEvaluada() } }
 
-    override fun observarExpertos(): Flow<List<ExpertoDashboard>> = callbackFlow {
-        val registro = db.collection(EXPERTOS)
-            .addSnapshotListener { snapshot, error ->
-                if (error != null) {
-                    close(mapear(error))
-                    return@addSnapshotListener
-                }
-                trySend(snapshot?.documents.orEmpty().map { it.aExperto() })
-            }
-        awaitClose { registro.remove() }
-    }
+    override fun observarExpertos(): Flow<List<ExpertoDashboard>> =
+        db.collection(EXPERTOS).escuchar { mapear(it) }
+            .map { documentos -> documentos.map { it.aExperto() } }
 
     private fun DocumentSnapshot.aObraEvaluada() = ObraEvaluada(
         id = id,

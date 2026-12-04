@@ -7,9 +7,8 @@ import com.tecnisis.galeria.domain.model.HistoricoError
 import com.tecnisis.galeria.domain.model.ObraRechazada
 import com.tecnisis.galeria.domain.model.Tecnica
 import com.tecnisis.galeria.domain.repository.HistoricoRechazosRepository
-import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.callbackFlow
+import kotlinx.coroutines.flow.map
 
 /**
  * HU09: obras rechazadas en tiempo real para el Gerente.
@@ -18,17 +17,9 @@ import kotlinx.coroutines.flow.callbackFlow
  */
 class HistoricoRechazosRepositoryImpl(private val db: FirebaseFirestore) : HistoricoRechazosRepository {
 
-    override fun observarRechazadas(): Flow<List<ObraRechazada>> = callbackFlow {
-        val registro = db.collection(OBRAS).whereEqualTo("estado", "rechazada")
-            .addSnapshotListener { snapshot, error ->
-                if (error != null) {
-                    close(mapear(error))
-                    return@addSnapshotListener
-                }
-                trySend(snapshot?.documents.orEmpty().map { it.aObraRechazada() })
-            }
-        awaitClose { registro.remove() }
-    }
+    override fun observarRechazadas(): Flow<List<ObraRechazada>> =
+        db.collection(OBRAS).whereEqualTo("estado", "rechazada").escuchar { mapear(it) }
+            .map { documentos -> documentos.map { it.aObraRechazada() } }
 
     private fun DocumentSnapshot.aObraRechazada() = ObraRechazada(
         id = id,
