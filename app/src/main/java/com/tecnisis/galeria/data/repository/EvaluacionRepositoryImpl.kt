@@ -17,9 +17,8 @@ import com.tecnisis.galeria.domain.model.Tecnica
 import com.tecnisis.galeria.domain.model.TipoVeredicto
 import com.tecnisis.galeria.domain.repository.EvaluacionRepository
 import kotlinx.coroutines.CancellationException
-import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.callbackFlow
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.tasks.await
 import java.io.IOException
 import android.content.Context
@@ -33,7 +32,8 @@ import com.tecnisis.galeria.domain.model.CopiaDocumento
 import com.tecnisis.galeria.domain.model.documentoRechazoDe
 import com.tecnisis.galeria.domain.model.rutaDocumentoObra
 import java.io.File
-
+import kotlinx.coroutines.flow.emitAll
+import kotlinx.coroutines.flow.flow
 /**
  * HU08: Firestore en tiempo real para el Especialista de Arte y la Cloud Function registrarVeredicto.
  * Las reglas solo le dejan leer las obras con expertoUid == su uid, por eso cada consulta lleva ese filtro.
@@ -51,47 +51,25 @@ class EvaluacionRepositoryImpl(
 
     private val metadatosPdf = StorageMetadata.Builder().setContentType("application/pdf").build()
 
-    override fun observarAsignadas(): Flow<List<ObraAsignada>> = callbackFlow {
-        val uid = auth.currentUser?.uid ?: run {
-            close(EvaluacionError.SinPermiso)
-            return@callbackFlow
-        }
+    override fun observarAsignadas(): Flow<List<ObraAsignada>> = flow {
+        val uid = auth.currentUser?.uid ?: throw EvaluacionError.SinPermiso
         // Un solo filtro (no necesita índice compuesto). La app separa "Por evaluar" y "Evaluadas" por el estado
-        val registro = db.collection(OBRAS).whereEqualTo("expertoUid", uid)
-            .addSnapshotListener { snapshot, error ->
-                if (error != null) {
-                    close(mapear(error))
-                    return@addSnapshotListener
-                }
-                trySend(snapshot?.documents.orEmpty().map { it.aObraAsignada() })
-            }
-        awaitClose { registro.remove() }
+        emitAll(
+            db.collection(OBRAS).whereEqualTo("expertoUid", uid).escuchar { mapear(it) }
+                .map { documentos -> documentos.map { it.aObraAsignada() } }
+        )
     }
 
-    override fun observarObra(id: String): Flow<ObraAsignada?> = callbackFlow {
-        val registro = db.collection(OBRAS).document(id).addSnapshotListener { doc, error ->
-            if (error != null) {
-                close(mapear(error))
-                return@addSnapshotListener
-            }
-            trySend(if (doc != null && doc.exists()) doc.aObraAsignada() else null)
-        }
-        awaitClose { registro.remove() }
-    }
+    override fun observarObra(id: String): Flow<ObraAsignada?> =
+        db.collection(OBRAS).document(id).escuchar { mapear(it) }
+            .map { doc -> doc?.aObraAsignada() }
 
-    override fun observarMiFicha(): Flow<PerfilEspecialista?> = callbackFlow {
-        val uid = auth.currentUser?.uid ?: run {
-            close(EvaluacionError.SinPermiso)
-            return@callbackFlow
-        }
-        val registro = db.collection(EXPERTOS).document(uid).addSnapshotListener { doc, error ->
-            if (error != null) {
-                close(mapear(error))
-                return@addSnapshotListener
-            }
-            trySend(if (doc != null && doc.exists()) doc.aFicha() else null)
-        }
-        awaitClose { registro.remove() }
+    override fun observarMiFicha(): Flow<PerfilEspecialista?> = flow {
+        val uid = auth.currentUser?.uid ?: throw EvaluacionError.SinPermiso
+        emitAll(
+            db.collection(EXPERTOS).document(uid).escuchar { mapear(it) }
+                .map { doc -> doc?.aFicha() }
+        )
     }
 
     override suspend fun registrarVeredicto(obraId: String, tipo: TipoVeredicto, comentario: String): Result<Unit> =
