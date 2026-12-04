@@ -3,9 +3,9 @@ package com.tecnisis.galeria.presentation.detallesolicitud
 import com.tecnisis.galeria.domain.model.CopiaDocumento
 import com.tecnisis.galeria.domain.model.EstadoAnalisis
 import com.tecnisis.galeria.domain.model.EstadoSolicitud
-import com.tecnisis.galeria.domain.model.PerfilEspecialista
 import com.tecnisis.galeria.domain.model.ObraEnRevision
 import com.tecnisis.galeria.domain.model.OpcionExperto
+import com.tecnisis.galeria.domain.model.PerfilEspecialista
 import com.tecnisis.galeria.domain.model.SolicitudEnRevision
 import com.tecnisis.galeria.domain.model.analisisVencido
 import com.tecnisis.galeria.domain.model.expertoValido

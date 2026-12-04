@@ -13,28 +13,22 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.viewmodel.compose.viewModel
-import androidx.navigation.navArgument
 import androidx.navigation.NavHostController
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
 import com.tecnisis.galeria.domain.model.Rol
 import com.tecnisis.galeria.presentation.asignadas.ObrasAsignadasRoute
 import com.tecnisis.galeria.presentation.bandeja.BandejaRoute
 import com.tecnisis.galeria.presentation.componentes.BarraInferior
 import com.tecnisis.galeria.presentation.componentes.OpcionBarra
+import com.tecnisis.galeria.presentation.dashboard.DashboardSolicitudesRoute
 import com.tecnisis.galeria.presentation.detalle.DetallePostulacionRoute
 import com.tecnisis.galeria.presentation.detalle.DetallePostulacionViewModel
 import com.tecnisis.galeria.presentation.detallesolicitud.DetalleSolicitudRoute
-import com.tecnisis.galeria.presentation.dashboard.DashboardSolicitudesRoute
-import com.tecnisis.galeria.presentation.proyeccion.ProyeccionEconomicaRoute
-import com.tecnisis.galeria.presentation.tasacion.PorTasarRoute
-import com.tecnisis.galeria.presentation.tasacion.PorTasarViewModel
-import com.tecnisis.galeria.presentation.tasacion.TasadasRoute
-import com.tecnisis.galeria.presentation.tasacion.TasarObraRoute
-import com.tecnisis.galeria.presentation.tasacion.TasarObraViewModel
 import com.tecnisis.galeria.presentation.detallesolicitud.DetalleSolicitudViewModel
 import com.tecnisis.galeria.presentation.estado.EstadoPostulacionRoute
 import com.tecnisis.galeria.presentation.evaluacion.DetalleObraAsignadaRoute
@@ -46,9 +40,15 @@ import com.tecnisis.galeria.presentation.obras.RegistrarObraRoute
 import com.tecnisis.galeria.presentation.obras.RegistrarObraViewModel
 import com.tecnisis.galeria.presentation.perfil.PerfilRoute
 import com.tecnisis.galeria.presentation.postulacion.PostulacionRoute
-import com.tecnisis.galeria.presentation.registro.RegistroRoute
+import com.tecnisis.galeria.presentation.proyeccion.ProyeccionEconomicaRoute
 import com.tecnisis.galeria.presentation.rechazadas.ObrasRechazadasRoute
+import com.tecnisis.galeria.presentation.registro.RegistroRoute
 import com.tecnisis.galeria.presentation.solicitudes.SolicitudesRoute
+import com.tecnisis.galeria.presentation.tasacion.PorTasarRoute
+import com.tecnisis.galeria.presentation.tasacion.PorTasarViewModel
+import com.tecnisis.galeria.presentation.tasacion.TasadasRoute
+import com.tecnisis.galeria.presentation.tasacion.TasarObraRoute
+import com.tecnisis.galeria.presentation.tasacion.TasarObraViewModel
 
 @Composable
 fun GaleriaNavHost(

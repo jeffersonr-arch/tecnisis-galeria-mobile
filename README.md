@@ -117,6 +117,17 @@ App Android de gestión de exposiciones de una galería de arte, con acceso por 
 - Reglas: el Gerente lee los Documentos de Venta
 - Pruebas unitarias del cálculo, la paginación del PDF, el CSV y los casos de uso
 
+## Sprint 7 — Publicación
+
+### HU13: Refactor final y publicación en Google Play
+- Firma del release con una keystore local (nunca se sube) y AAB para Google Play
+- Enlace "Eliminar mi cuenta" en Perfil hacia la página de eliminación de cuenta
+- Política de privacidad y página de eliminación de cuenta en GitHub Pages (carpeta `docs`)
+- Refactor sin cambiar comportamiento: escucha en tiempo real común en `data`, orden en español y texto del socio en un solo lugar del dominio, pantallas largas divididas en archivos de componentes
+- El release no hace copia de seguridad automática ni escribe las peticiones HTTP en Logcat
+- Dependencias de Cloud Functions actualizadas con `npm audit fix` (sin `--force`)
+- Deuda técnica conocida: la API de tokens de Firebase Cloud Messaging está marcada como obsoleta (3 avisos) pero sigue funcionando; migrar a Installation ID queda como mejora futura. R8 se mantiene apagado
+
 ## Tecnologías
 Kotlin, Jetpack Compose, Material 3, Navigation Compose, Firebase Auth, Cloud Firestore, Cloud Functions (Node.js), Firebase Storage, Retrofit, corrutinas, WorkManager, Room (SQLite), DataStore, BiometricPrompt, SpeechRecognizer, FileProvider, Gemini API (Cloud Functions), Firebase Cloud Messaging, PdfDocument, Google ML Kit Image Labeling, MPAndroidChart
 
@@ -124,6 +135,7 @@ Kotlin, Jetpack Compose, Material 3, Navigation Compose, Firebase Auth, Cloud Fi
 1. Clonar el repositorio y abrirlo en Android Studio.
 2. Crear `local.properties` con `DNI_API_MOCK=true` (o `false` y `DNI_API_TOKEN=...` para la API real). Este archivo no se sube.
 3. Ejecutar en un celular con Android 7.0 o superior.
+4. Para generar el AAB firmado: crear `keystore.properties` en la raíz (no se sube) con `storeFile`, `storePassword`, `keyAlias` y `keyPassword`, y ejecutar `gradlew bundleRelease`.
 
 ## Cloud Functions y reglas
 1. Instalar Node.js y `npm install -g firebase-tools`; luego `firebase login`.

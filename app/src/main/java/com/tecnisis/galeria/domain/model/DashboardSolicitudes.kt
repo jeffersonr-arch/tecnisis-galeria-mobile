@@ -1,6 +1,6 @@
 package com.tecnisis.galeria.domain.model
 
-import java.text.Collator
+
 import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Date
@@ -25,12 +25,7 @@ data class ObraEvaluada(
 ) {
     /** "María Elena López Díaz · SOC-0002"; sin nombreSocio → "Sin dato". */
     val socio: String
-        get() {
-            val nombre = nombreSocio?.trim().orEmpty()
-            if (nombre.isEmpty()) return SOCIO_SIN_DATO
-            val numero = numeroSocio?.trim().orEmpty()
-            return if (numero.isEmpty()) nombre else "$nombre · $numero"
-        }
+        get() = textoSocio(nombreSocio, numeroSocio) ?: SOCIO_SIN_DATO
 }
 
 /** HU11: un Experto (colección expertos) con su carga actual. */
@@ -91,7 +86,7 @@ data class DashboardSolicitudes(
     val expertos: List<ExpertoDashboard>   // opciones del filtro de Experto, A–Z (sin "Todos")
 )
 
-private val ordenEspanol: Collator = Collator.getInstance(Locale.forLanguageTag("es-PE"))
+
 
 /** 00:00 (hora del celular) del día de [ahora] movido [dias] días. */
 fun inicioDelDia(ahora: Long, zona: TimeZone, dias: Int = 0): Long =

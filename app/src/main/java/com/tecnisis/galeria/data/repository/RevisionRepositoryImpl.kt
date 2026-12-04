@@ -26,9 +26,8 @@ import com.tecnisis.galeria.domain.model.Tecnica
 import com.tecnisis.galeria.domain.repository.RevisionRepository
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.callbackFlow
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.mapLatest
 import kotlinx.coroutines.tasks.await
@@ -65,16 +64,9 @@ class RevisionRepositoryImpl(
                 if (solicitud == null) null else leer { armarSolicitud(solicitud, obras) }
             }
 
-    override fun observarExpertos(): Flow<List<PerfilEspecialista>> = callbackFlow {
-        val registro = db.collection(EXPERTOS).addSnapshotListener { snapshot, error ->
-            if (error != null) {
-                close(mapear(error))
-                return@addSnapshotListener
-            }
-            trySend(snapshot?.documents.orEmpty().map { it.aExperto() }.sortedBy { it.nombre })
-        }
-        awaitClose { registro.remove() }
-    }
+    override fun observarExpertos(): Flow<List<PerfilEspecialista>> =
+        db.collection(EXPERTOS).escuchar { mapear(it) }
+            .map { documentos -> documentos.map { it.aExperto() }.sortedBy { it.nombre } }
 
     override suspend fun analizar(id: String): Result<EstadoAnalisis> = ejecutar {
         val usuario = auth.currentUser ?: throw RevisionError.SinPermiso
@@ -189,27 +181,9 @@ class RevisionRepositoryImpl(
 
     // ---------- Tiempo real ----------
 
-    private fun documentos(consulta: Query): Flow<List<DocumentSnapshot>> = callbackFlow {
-        val registro = consulta.addSnapshotListener { snapshot, error ->
-            if (error != null) {
-                close(mapear(error))
-                return@addSnapshotListener
-            }
-            trySend(snapshot?.documents.orEmpty())
-        }
-        awaitClose { registro.remove() }
-    }
+    private fun documentos(consulta: Query): Flow<List<DocumentSnapshot>> = consulta.escuchar { mapear(it) }
 
-    private fun documento(ref: DocumentReference): Flow<DocumentSnapshot?> = callbackFlow {
-        val registro = ref.addSnapshotListener { doc, error ->
-            if (error != null) {
-                close(mapear(error))
-                return@addSnapshotListener
-            }
-            trySend(if (doc != null && doc.exists()) doc else null)
-        }
-        awaitClose { registro.remove() }
-    }
+    private fun documento(ref: DocumentReference): Flow<DocumentSnapshot?> = ref.escuchar { mapear(it) }
 
     // ---------- Errores ----------
 

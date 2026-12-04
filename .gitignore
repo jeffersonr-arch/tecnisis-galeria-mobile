@@ -16,3 +16,7 @@ local.properties
 .idea/
 # HU07: clave de cuenta de servicio (nunca se sube; se guarda en C:\Users\Diego\claves\)
 *firebase-adminsdk*.json
+# HU13: firma de la app (nunca se sube)
+*.jks
+*.keystore
+keystore.properties
