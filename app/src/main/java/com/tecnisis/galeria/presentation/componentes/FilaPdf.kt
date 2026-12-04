@@ -89,6 +89,10 @@ private fun FilaPdfPreview() {
                 FilaPdf("Copia · Artista", "artista.pdf", onClick = {}, cargando = true)
                 FilaPdf(
                     "Mi documento de aprobación", null, onClick = {},
+                    icono = Icons.Outlined.FileDownload, fondo = MaterialTheme.colorScheme.surfaceVariant
+                )
+                FilaPdf(
+                    "Mi documento de venta", null, onClick = {},
                     icono = Icons.Outlined.FileDownload, fondo = MaterialTheme.colorScheme.surfaceVariant,
                     selloFondo = MaterialTheme.colorScheme.tertiaryContainer,
                     selloTexto = MaterialTheme.colorScheme.onTertiaryContainer
