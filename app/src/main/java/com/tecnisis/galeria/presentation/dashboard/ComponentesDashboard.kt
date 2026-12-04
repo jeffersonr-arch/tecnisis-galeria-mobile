@@ -1,6 +1,5 @@
 package com.tecnisis.galeria.presentation.dashboard
 
-import android.content.res.Configuration
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -17,36 +16,23 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowDropDown
 import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.outlined.CloudOff
 import androidx.compose.material.icons.outlined.DonutLarge
-import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.DateRangePicker
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
-import androidx.compose.material3.SelectableDates
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
-import androidx.compose.material3.rememberDateRangePickerState
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -61,23 +47,14 @@ import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.window.Dialog
-import androidx.compose.ui.window.DialogProperties
-import androidx.lifecycle.viewmodel.compose.viewModel
 import com.tecnisis.galeria.domain.model.DashboardSolicitudes
-import com.tecnisis.galeria.domain.model.ExpertoDashboard
 import com.tecnisis.galeria.domain.model.FilaRanking
 import com.tecnisis.galeria.domain.model.FiltroFecha
-import com.tecnisis.galeria.domain.model.FiltrosDashboard
 import com.tecnisis.galeria.domain.model.ResumenDona
 import com.tecnisis.galeria.domain.model.Tecnica
-import com.tecnisis.galeria.domain.model.hoyEnUtc
 import com.tecnisis.galeria.presentation.componentes.TarjetaGaleria
-import com.tecnisis.galeria.presentation.theme.TecnisisGaleriaTheme
 import com.tecnisis.galeria.presentation.theme.galeria
-import java.util.TimeZone
 
 /** 7 días · 30 días · Todo · Rango… */
 @OptIn(ExperimentalLayoutApi::class)

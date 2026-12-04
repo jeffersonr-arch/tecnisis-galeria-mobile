@@ -1,7 +1,5 @@
 package com.tecnisis.galeria.presentation.evaluacion
 
-import android.content.res.Configuration
-import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -10,16 +8,13 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.AutoAwesome
 import androidx.compose.material.icons.outlined.Cancel
@@ -32,51 +27,30 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SnackbarHost
-import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontStyle
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.viewmodel.compose.viewModel
-import com.tecnisis.galeria.domain.model.COMENTARIO_MAXIMO
-import com.tecnisis.galeria.domain.model.EstadoEspecialista
 import com.tecnisis.galeria.domain.model.EstadoObra
-import com.tecnisis.galeria.domain.model.EtiquetaDetectada
 import com.tecnisis.galeria.domain.model.ObraAsignada
 import com.tecnisis.galeria.domain.model.PerfilEspecialista
-import com.tecnisis.galeria.domain.model.Tecnica
-import com.tecnisis.galeria.domain.model.TipoVeredicto
-import com.tecnisis.galeria.presentation.asignadas.obraAsignadaEjemplo
 import com.tecnisis.galeria.presentation.asignadas.textoMedidas
 import com.tecnisis.galeria.presentation.componentes.Aviso
-import com.tecnisis.galeria.presentation.componentes.BarraConVolver
 import com.tecnisis.galeria.presentation.componentes.ChipColor
 import com.tecnisis.galeria.presentation.componentes.ChipEstadoObra
 import com.tecnisis.galeria.presentation.componentes.FilaEtiqueta
-import com.tecnisis.galeria.presentation.componentes.FotoRemota
+import com.tecnisis.galeria.presentation.componentes.FilaPdf
 import com.tecnisis.galeria.presentation.componentes.TarjetaGaleria
 import com.tecnisis.galeria.presentation.componentes.TituloSeccion
 import com.tecnisis.galeria.presentation.componentes.iniciales
-import com.tecnisis.galeria.presentation.componentes.rememberFotoRemota
-import com.tecnisis.galeria.presentation.theme.TecnisisGaleriaTheme
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
-import androidx.compose.ui.platform.LocalContext
-import com.tecnisis.galeria.presentation.componentes.FilaPdf
-import com.tecnisis.galeria.presentation.componentes.abrirPdf
 
 private val formatoDia = SimpleDateFormat("d MMM", Locale.forLanguageTag("es-PE"))
 private val formatoFecha = SimpleDateFormat("d MMM · h:mm a", Locale.forLanguageTag("es-PE"))

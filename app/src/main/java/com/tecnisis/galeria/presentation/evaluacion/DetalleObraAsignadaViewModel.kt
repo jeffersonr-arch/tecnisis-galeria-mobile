@@ -8,9 +8,12 @@ import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import com.tecnisis.galeria.GaleriaApplication
+import com.tecnisis.galeria.domain.model.CopiaDocumento
+import com.tecnisis.galeria.domain.model.DecisionError
 import com.tecnisis.galeria.domain.model.EvaluacionError
 import com.tecnisis.galeria.domain.model.TipoVeredicto
 import com.tecnisis.galeria.domain.model.comentarioValido
+import com.tecnisis.galeria.domain.usecase.DescargarDocumentoObraUseCase
 import com.tecnisis.galeria.domain.usecase.DescargarFotoObraUseCase
 import com.tecnisis.galeria.domain.usecase.EtiquetarFotoUseCase
 import com.tecnisis.galeria.domain.usecase.ObservarMiFichaExpertoUseCase
@@ -25,9 +28,6 @@ import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import com.tecnisis.galeria.domain.model.CopiaDocumento
-import com.tecnisis.galeria.domain.model.DecisionError
-import com.tecnisis.galeria.domain.usecase.DescargarDocumentoObraUseCase
 
 /** HU08: el detalle de una obra asignada, las etiquetas de ML Kit y el veredicto del Especialista. */
 class DetalleObraAsignadaViewModel(

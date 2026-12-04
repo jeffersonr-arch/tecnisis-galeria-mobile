@@ -1,5 +1,6 @@
 package com.tecnisis.galeria.presentation.rechazadas
 
+import android.content.res.Configuration
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -36,21 +37,20 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.tecnisis.galeria.domain.model.ObraRechazada
+import com.tecnisis.galeria.domain.model.Tecnica
 import com.tecnisis.galeria.presentation.componentes.BarraConVolver
 import com.tecnisis.galeria.presentation.componentes.FilaPdf
 import com.tecnisis.galeria.presentation.componentes.TarjetaGaleria
 import com.tecnisis.galeria.presentation.componentes.abrirPdf
+import com.tecnisis.galeria.presentation.theme.TecnisisGaleriaTheme
 import com.tecnisis.galeria.presentation.theme.galeria
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
-import android.content.res.Configuration
-import androidx.compose.ui.tooling.preview.Preview
-import com.tecnisis.galeria.domain.model.Tecnica
-import com.tecnisis.galeria.presentation.theme.TecnisisGaleriaTheme
 
 private val formatoDia = SimpleDateFormat("d MMM", Locale.forLanguageTag("es-PE"))
 

@@ -8,20 +8,21 @@ import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import com.tecnisis.galeria.GaleriaApplication
+import com.tecnisis.galeria.domain.model.CopiaDocumento
+import com.tecnisis.galeria.domain.model.DecisionError
 import com.tecnisis.galeria.domain.model.EstadoAnalisis
 import com.tecnisis.galeria.domain.model.EstadoSolicitud
 import com.tecnisis.galeria.domain.model.RevisionError
-import com.tecnisis.galeria.domain.model.seleccionInicial
-import com.tecnisis.galeria.domain.model.CopiaDocumento
-import com.tecnisis.galeria.domain.model.DecisionError
 import com.tecnisis.galeria.domain.model.motivoValido
-import com.tecnisis.galeria.domain.usecase.AprobarSolicitudUseCase
-import com.tecnisis.galeria.domain.usecase.DescargarDocumentoUseCase
-import com.tecnisis.galeria.domain.usecase.RechazarSolicitudUseCase
+import com.tecnisis.galeria.domain.model.seleccionInicial
 import com.tecnisis.galeria.domain.usecase.AnalizarSolicitudUseCase
+import com.tecnisis.galeria.domain.usecase.AprobarSolicitudUseCase
+import com.tecnisis.galeria.domain.usecase.DescargarDocumentoObraUseCase
+import com.tecnisis.galeria.domain.usecase.DescargarDocumentoUseCase
 import com.tecnisis.galeria.domain.usecase.DescargarFotoObraUseCase
 import com.tecnisis.galeria.domain.usecase.ObservarExpertosUseCase
 import com.tecnisis.galeria.domain.usecase.ObservarSolicitudEnRevisionUseCase
+import com.tecnisis.galeria.domain.usecase.RechazarSolicitudUseCase
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -30,7 +31,6 @@ import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import com.tecnisis.galeria.domain.usecase.DescargarDocumentoObraUseCase
 
 class DetalleSolicitudViewModel(
     private val id: String,
