@@ -27,6 +27,7 @@ import androidx.compose.material.icons.outlined.CloudOff
 import androidx.compose.material.icons.outlined.DarkMode
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.PersonRemove
+import androidx.compose.material.icons.outlined.PrivacyTip
 import androidx.compose.material.icons.outlined.Sync
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
@@ -69,6 +70,9 @@ private val formatoFecha = SimpleDateFormat("d 'de' MMMM 'de' yyyy", Locale.forL
 /** Página pública para pedir la eliminación de la cuenta (la exige Google Play). */
 private const val URL_ELIMINAR_CUENTA = "https://jeffersonr-arch.github.io/tecnisis-galeria-mobile/eliminar-cuenta.html"
 
+/** Política de privacidad pública (Google Play exige un enlace dentro de la app). */
+private const val URL_POLITICA_PRIVACIDAD = "https://jeffersonr-arch.github.io/tecnisis-galeria-mobile/privacidad.html"
+
 @Composable
 fun PerfilRoute(
     onSesionCerrada: () -> Unit,
@@ -96,7 +100,8 @@ fun PerfilRoute(
         onActualizar = viewModel::onActualizar,
         onCerrarSesion = viewModel::onCerrarSesion,
         // Si el celular no tiene navegador, no se cae: simplemente no abre nada
-        onEliminarCuenta = { runCatching { abrirEnlace.openUri(URL_ELIMINAR_CUENTA) } }
+        onEliminarCuenta = { runCatching { abrirEnlace.openUri(URL_ELIMINAR_CUENTA) } },
+        onPoliticaPrivacidad = { runCatching { abrirEnlace.openUri(URL_POLITICA_PRIVACIDAD) } }
     )
 }
 
@@ -108,7 +113,8 @@ fun PerfilScreen(
     onModoTemaChange: (ModoTema) -> Unit,
     onActualizar: () -> Unit,
     onCerrarSesion: () -> Unit,
-    onEliminarCuenta: () -> Unit = {}
+    onEliminarCuenta: () -> Unit = {},
+    onPoliticaPrivacidad: () -> Unit = {}
 ) {
     Box(
         Modifier
@@ -123,10 +129,10 @@ fun PerfilScreen(
                 onRefresh = onActualizar,
                 modifier = Modifier.fillMaxSize()
             ) {
-                ContenidoPerfil(uiState, onModoTemaChange, onCerrarSesion, onEliminarCuenta)
+                ContenidoPerfil(uiState, onModoTemaChange, onCerrarSesion, onEliminarCuenta, onPoliticaPrivacidad)
             }
         } else {
-            ContenidoPerfil(uiState, onModoTemaChange, onCerrarSesion, onEliminarCuenta)
+            ContenidoPerfil(uiState, onModoTemaChange, onCerrarSesion, onEliminarCuenta, onPoliticaPrivacidad)
         }
         SnackbarHost(snackbarHostState, Modifier.align(Alignment.BottomCenter))
     }
@@ -137,7 +143,8 @@ private fun ContenidoPerfil(
     uiState: PerfilUiState,
     onModoTemaChange: (ModoTema) -> Unit,
     onCerrarSesion: () -> Unit,
-    onEliminarCuenta: () -> Unit
+    onEliminarCuenta: () -> Unit,
+    onPoliticaPrivacidad: () -> Unit
 ) {
     val c = MaterialTheme.colorScheme
     val oscuro = when (uiState.modoTema) {
@@ -239,6 +246,15 @@ private fun ContenidoPerfil(
                 titulo = "Eliminar mi cuenta",
                 detalle = "Abre la página para pedir que se borren tus datos",
                 modifier = Modifier.clickable(onClick = onEliminarCuenta)
+            )
+            HorizontalDivider(color = c.outlineVariant)
+            FilaAjuste(
+                icono = Icons.Outlined.PrivacyTip,
+                fondo = c.surfaceVariant,
+                color = c.onSurfaceVariant,
+                titulo = "Política de privacidad",
+                detalle = "Qué datos usa la app y cómo se protegen",
+                modifier = Modifier.clickable(onClick = onPoliticaPrivacidad)
             )
         }
         Spacer(Modifier.height(24.dp))
